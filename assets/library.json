@@ -1,0 +1,63 @@
+{
+  "D5": {
+    "model": "Alphacool VPP655 PWM",
+    "bounds": [
+      65,
+      65,
+      57
+    ],
+    "source": "https://shop.alphacool.com/en/detail/index/sArticle/22717",
+    "scope": "envelope"
+  },
+  "DDC": {
+    "model": "Laing DDC",
+    "bounds": [
+      89.6,
+      88,
+      38
+    ],
+    "housing_xy": [
+      62,
+      62
+    ],
+    "source": "https://www.ekwb.com/shop/EK-IM/EK-IM-3830046995513.pdf#page=6",
+    "scope": "envelope"
+  },
+  "SC1000": {
+    "model": "FREEZEMOD PU-SC1000",
+    "profile": "SC1000.json",
+    "scope": "measured prototype"
+  },
+  "threads": {
+    "G1/4": [
+      13.157,
+      1.3368421052631578,
+      55
+    ],
+    "G1/8": [
+      9.728,
+      0.9071428571428571,
+      55
+    ],
+    "M3": [
+      3,
+      0.5,
+      60
+    ],
+    "M4": [
+      4,
+      0.7,
+      60
+    ],
+    "M5": [
+      5,
+      0.8,
+      60
+    ],
+    "M6": [
+      6,
+      1,
+      60
+    ]
+  }
+}

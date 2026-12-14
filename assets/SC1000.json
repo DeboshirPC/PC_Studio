@@ -1,0 +1,277 @@
+{
+  "name": "SC1000",
+  "datum": "Плоскость фланца мотора Z=0, +Z к портам",
+  "mode": "series",
+  "rotation": "CCW",
+  "process": "FDM",
+  "settings": {
+    "volute": false,
+    "bolt_angle": "auto",
+    "groove": null,
+    "fitting": null,
+    "fluid": {
+      "lpm": 4,
+      "rho": 998,
+      "mu": 0.001,
+      "roughness_mm": 0.01,
+      "K": 0
+    },
+    "seal": "stock",
+    "bed": [
+      220,
+      220,
+      250
+    ],
+    "bushing": null,
+    "min_area_ratio": 0.7
+  },
+  "measurements": {
+    "flange": {
+      "value": 60,
+      "source": "user"
+    },
+    "bolt_pitch": {
+      "value": 43,
+      "source": "user"
+    },
+    "shaft_L": {
+      "value": 39.6,
+      "source": "user"
+    },
+    "shaft_D": {
+      "value": 4.9,
+      "source": "user"
+    },
+    "flat_size": {
+      "value": 4.1,
+      "source": "user"
+    },
+    "washer_D": {
+      "value": 9.8,
+      "source": "user"
+    },
+    "washer_t": {
+      "value": 2,
+      "source": "user"
+    },
+    "L": {
+      "value": 4.9,
+      "source": "user",
+      "note": "Вылет за шайбой, уточнённый размер"
+    },
+    "R": {
+      "value": 4.9,
+      "source": "user",
+      "note": "Вылет за шайбой, уточнённый размер"
+    },
+    "T": {
+      "value": 5.5,
+      "source": "user"
+    },
+    "lip_od": {
+      "value": 49,
+      "source": "user"
+    },
+    "lip_id": {
+      "value": 44,
+      "source": "user"
+    },
+    "post_od": {
+      "value": 11,
+      "source": "user"
+    },
+    "lip_z": {
+      "value": 10.5,
+      "source": "user"
+    },
+    "post_z": {
+      "value": 12.4,
+      "source": "user"
+    },
+    "step_h": {
+      "value": 0.7,
+      "source": "user"
+    },
+    "D4": {
+      "value": 37.8,
+      "source": "user"
+    },
+    "D5": {
+      "value": 14.8,
+      "source": "user"
+    },
+    "D6": {
+      "value": 12.7,
+      "source": "user"
+    },
+    "W": {
+      "value": 5,
+      "source": "user"
+    },
+    "P": {
+      "value": 4.5,
+      "source": "user"
+    },
+    "M": {
+      "value": 13,
+      "source": "user"
+    },
+    "S": {
+      "value": 4,
+      "source": "user"
+    },
+    "E": {
+      "value": 4.8,
+      "source": "user"
+    },
+    "U": {
+      "value": 6.5,
+      "source": "user"
+    },
+    "H": {
+      "value": 0,
+      "source": "user",
+      "note": "Архив r3. Первоначальная база до площадки под шайбу. После уточнения плоскости использованы lip_z, post_z и step_h."
+    },
+    "K": {
+      "value": 5.6,
+      "source": "user",
+      "note": "Архив r3. До дна D-гнезда от первоначальной базы. В геометрии использована местная глубина T=5,5."
+    }
+  },
+  "assumptions": {
+    "bolt_y": {
+      "value": 43,
+      "source": "assumed"
+    },
+    "bolt_d": {
+      "value": 3.4,
+      "source": "assumed"
+    },
+    "bolt_depth": {
+      "value": 12,
+      "source": "assumed"
+    },
+    "tool_d": {
+      "value": 8,
+      "source": "assumed"
+    },
+    "port_d": {
+      "value": 12,
+      "source": "assumed"
+    },
+    "inner_r": {
+      "value": 3.8,
+      "source": "assumed"
+    },
+    "web_count": {
+      "value": 3,
+      "source": "photo"
+    },
+    "web_angle": {
+      "value": 36,
+      "source": "photo",
+      "note": "Условная угловая ширина по виду входа"
+    },
+    "fit": {
+      "value": 0.05,
+      "source": "assumed"
+    },
+    "land_gap": {
+      "value": 0,
+      "source": "assumed"
+    },
+    "runout": {
+      "value": 0,
+      "source": "assumed"
+    },
+    "travel": {
+      "value": 0,
+      "source": "assumed"
+    },
+    "pitch": {
+      "value": 70,
+      "source": "assumed"
+    },
+    "roof": {
+      "value": 43,
+      "source": "assumed"
+    },
+    "throat_w": {
+      "value": 11.6,
+      "source": "assumed"
+    },
+    "throat_h": {
+      "value": 7.6,
+      "source": "assumed"
+    },
+    "rounding": {
+      "value": 1.9,
+      "source": "assumed"
+    },
+    "wall": {
+      "value": 1.5,
+      "source": "assumed"
+    },
+    "shaft_angle": {
+      "value": 0,
+      "source": "assumed"
+    },
+    "link_crown": {
+      "value": 32,
+      "source": "assumed"
+    },
+    "exit_bend": {
+      "value": 20,
+      "source": "assumed"
+    },
+    "link_bend": {
+      "value": 16,
+      "source": "assumed"
+    },
+    "volute_growth": {
+      "value": 0,
+      "source": "assumed"
+    },
+    "rotor_bore": {
+      "value": 5.2,
+      "source": "assumed",
+      "note": "Требуется замер втулки ротора"
+    }
+  },
+  "formulas": {
+    "floor": "land_gap + lip_z - step_h",
+    "seat": "floor - post_z",
+    "inlet": "post_od + 2*S",
+    "disc": "M - P",
+    "back": "disc - W",
+    "gap_face": "floor - disc - travel",
+    "gap_neck": "floor + E - M - travel",
+    "gap_post": "(D6-post_od)/2-runout",
+    "gap_outer": "(inlet-D5)/2-runout",
+    "gap_wall": "(lip_id-D4)/2-runout",
+    "gap_end": "T-L",
+    "material": "U-T",
+    "span": "shaft_L-L-R-2*washer_t",
+    "shaft_clear": "(rotor_bore-shaft_D)/2-runout",
+    "edge": "floor+E",
+    "window": "seat+U"
+  },
+  "origin": {
+    "rotation": "assumed",
+    "fluid": "design",
+    "bed": "assumed",
+    "seal": "stock",
+    "reused": [
+      "motor",
+      "shaft",
+      "washers",
+      "rotor",
+      "O-ring"
+    ],
+    "new": [
+      "body"
+    ],
+    "V": "Ширина окна не измерена. web_count и web_angle оценены по фото."
+  }
+}

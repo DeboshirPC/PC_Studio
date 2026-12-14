@@ -1,0 +1,128 @@
+{
+  "layout": "panel",
+  "material": "PMMA",
+  "wall": 2,
+  "bed": [
+    300,
+    200,
+    130
+  ],
+  "size": [
+    160,
+    80
+  ],
+  "tools": {
+    "mill": [
+      4,
+      16
+    ],
+    "ring": [
+      2,
+      8
+    ],
+    "hole": [
+      4.5,
+      28
+    ]
+  },
+  "bolts": [
+    [
+      9,
+      9
+    ],
+    [
+      56,
+      9
+    ],
+    [
+      104,
+      9
+    ],
+    [
+      151,
+      9
+    ],
+    [
+      9,
+      71
+    ],
+    [
+      56,
+      71
+    ],
+    [
+      104,
+      71
+    ],
+    [
+      151,
+      71
+    ]
+  ],
+  "bolt_d": 4.5,
+  "plates": [
+    {
+      "name": "base",
+      "thickness": 12,
+      "features": [
+        {
+          "id": "A",
+          "face": "Z+",
+          "kind": "slot",
+          "path": [
+            [
+              30,
+              40
+            ],
+            [
+              130,
+              40
+            ]
+          ],
+          "width": 18,
+          "depth": 7,
+          "tool": "mill",
+          "seal": {
+            "land": 4,
+            "width": 2.5,
+            "depth": 1.6,
+            "section": 2,
+            "tool": "ring"
+          }
+        }
+      ]
+    },
+    {
+      "name": "lid",
+      "thickness": 8,
+      "features": [
+        {
+          "id": "in",
+          "face": "Z+",
+          "kind": "hole",
+          "xy": [
+            30,
+            40
+          ],
+          "d": 12,
+          "depth": "through",
+          "tool": "mill",
+          "to": "A"
+        },
+        {
+          "id": "out",
+          "face": "Z+",
+          "kind": "hole",
+          "xy": [
+            130,
+            40
+          ],
+          "d": 12,
+          "depth": "through",
+          "tool": "mill",
+          "to": "A"
+        }
+      ]
+    }
+  ]
+}
