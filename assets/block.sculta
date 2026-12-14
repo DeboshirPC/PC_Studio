@@ -1,0 +1,34 @@
+# PC loop / generic layout mockup. No socket pattern, threads, seals or thermal rating.
+# Origin at centre of flat contact face. +Z points towards cover. Dimensions in mm.
+units("mm")
+width = 80
+height = 64
+base_h = 8
+lid_h = 8
+floor_h = 3
+port_pitch = 42
+bore_d = 12
+bolt_d = 4
+fin_count = 9
+fin_pitch = 4
+fin_width = 1.6
+fin_length = 24
+tip_gap = 0.6
+spread = 0
+
+bx = width/2-7
+by = height/2-7
+_fix = [(-bx,-by),(0,-by),(bx,-by),(-bx,by),(0,by),(bx,by)]
+_ports = [(-port_pitch/2,0),(port_pitch/2,0)]
+def plate(t) = box(width,height,t,z0=0) | bevel(vertical,7,segs=6)
+  | cut([cyl(bolt_d/2,t+2,segs=24,at=(x,y,t/2)) for (x,y) in _fix])
+_pocket = box(width-20,height-26,base_h-floor_h+1,z0=floor_h)
+  | bevel(vertical,7,segs=6)
+# Two open plenums at +/- X. Ribs run in X and overlap the floor by 0.4 mm.
+def rib(i) = box(fin_length,fin_width,base_h-floor_h-tip_gap+0.4,z0=floor_h-0.4)
+  | move(0,(i-(fin_count-1)/2)*fin_pitch,0)
+_body = plate(base_h) | cut(_pocket) | add([rib(i) for i in range(fin_count)])
+_cap = plate(lid_h) | cut([cyl(bore_d/2,lid_h+2,segs=48,at=(x,y,lid_h/2)) for (x,y) in _ports])
+base = _body | mat("copper",color=(0.83,0.39,0.18),metallic=0.55,roughness=0.35)
+cover = _cap | move(0,spread*(height+12),(1-spread)*base_h)
+  | mat("ice",color=(0.45,0.79,0.86),alpha=0.46,roughness=0.2)

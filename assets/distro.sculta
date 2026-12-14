@@ -1,0 +1,39 @@
+# PC loop / layout mockup only. No threads, seals, pump seat or pressure rating.
+# Origin at centre of back face. +Z points towards cover. All sizes in mm.
+units("mm")
+width = 212
+height = 104
+base_h = 13
+lid_h = 6
+floor_h = 4
+bore_d = 12
+bolt_d = 4
+spread = 0
+
+hx = width/2
+hy = height/2
+left_x = -hx+32
+mid_x = -hx+80
+right_x = hx-27
+py = hy-27
+# Ports in pairs. A1-A2 left tank, B1-B2 upper, C1-C2 lower.
+_ports = [(left_x,py),(left_x,-py),(mid_x,py-7),(right_x,py),(mid_x,-py),(right_x,7-py)]
+bx = hx-8
+by = hy-8
+_fix = [(-bx,by),(-bx,0),(-bx,-by),(left_x+24,by),(left_x+24,-by),
+  (20,by),(20,-by),(bx,by),(bx,0),(bx,-by),(left_x+24,0),(20,0)]
+def panel(t) = box(width,height,t,z0=0) | bevel(vertical,9,segs=5)
+  | cut([cyl(bolt_d/2,t+2,segs=24,at=(x,y,t/2)) for (x,y) in _fix])
+_tank = box(34,2*py+22,base_h-floor_h+1,at=(left_x,0,0),z0=floor_h)
+  | bevel(vertical,10,segs=6)
+# Parallel doglegs. Track B changes elevation by 7 mm halfway along the plate.
+def path(a,b,y) = [(a-12,y-6),(a-6,y-12),(0,y-12),(14,y-5),
+  (b+6,y-5),(b+12,y+1),(b+12,y+13),(b+6,y+19),
+  (8,y+19),(-6,y+12),(a-6,y+12),(a-12,y+6)]
+_upper = extrude2d(path(mid_x,right_x,py-7),floor_h,base_h+1)
+_lower = extrude2d(path(mid_x,right_x,-py),floor_h,base_h+1)
+_body = panel(base_h) | cut(_tank) | cut(_upper) | cut(_lower)
+_cap = panel(lid_h) | cut([cyl(bore_d/2,lid_h+2,segs=48,at=(x,y,lid_h/2)) for (x,y) in _ports])
+base = _body | color(0.06,0.42,0.53)
+cover = _cap | move(0,spread*(height+14),(1-spread)*base_h)
+  | mat("ice",color=(0.45,0.79,0.86),alpha=0.46,roughness=0.2)

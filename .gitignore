@@ -1,0 +1,23 @@
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+.netrc
+credentials*.json
+secrets*.json
+.codex/
+.codex-attachments/
+
+# Generated models and local tools
+/output/
+/build/
+node_modules/
+*.exe
+*.zip
+*.log
+.DS_Store
+Thumbs.db

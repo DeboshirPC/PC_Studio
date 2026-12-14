@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sculta Loop"
+  short_description: "Макеты дистропанелей и водоблоков для ПК"
+  default_prompt: "С помощью $sculta-loop создай 3D-макет дистропанели, покажи каналы и проверь расположение портов."
